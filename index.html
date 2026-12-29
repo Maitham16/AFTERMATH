@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AFTERMATH · Meridian</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+ <svg class="logo" viewBox="0 0 42 42" aria-hidden="true"><path fill="currentColor" d="M1 37V22h6v15zm9 0V12h6v25zm9-15V4h6v11zm0 15C17 24 26 15 41 13c-1 14-7 22-18 24l12-17z"/></svg>
+ <b>AFTERMATH</b><span class="subtitle">Meridian City Lab</span>
+ <nav><button id="mode">Night view</button><button id="csv">Export CSV</button><button id="model">Model notes</button></nav>
+</header>
+<main>
+ <section class="view">
+  <canvas id="city" aria-label="Interactive city. Drag to orbit, scroll to zoom, tap to inspect a block."></canvas>
+  <div id="pin" hidden></div>
+  <div class="flag"><i></i><span id="status">Maintained</span></div>
+  <div class="tools" aria-label="Camera presets">
+   <button data-shot="skyline" aria-pressed="true">Skyline</button><button data-shot="river">River</button><button data-shot="tower">Tower</button><button data-shot="street">Street</button><button data-shot="map">Map</button>
+  </div>
+  <div class="help">Drag to orbit &nbsp; / &nbsp; Scroll to zoom &nbsp; / &nbsp; Click a block</div>
+ </section>
+ <aside>
+  <div class="flex"><h2>City pulse</h2><span id="power"></span></div>
+  <div class="metrics">
+   <div><small>Residents</small><strong id="pop"></strong></div><div><small>Bridges</small><strong id="spans"></strong></div>
+  </div>
+  <button id="empty">Remove all people</button>
+  <div class="flex weather"><span>Rainfall</span><div class="seg"><button data-rain=".45">Dry</button><button data-rain="1">Normal</button><button data-rain="1.65">Wet</button></div></div>
+  <section class="trend">
+   <div class="flex steel">Buildings standing <b id="intact"></b></div>
+   <div class="flex gold">Road condition <b id="road"></b></div>
+   <div class="flex leaf">Vegetation index <b id="green"></b></div>
+   <svg viewBox="0 0 300 84" preserveAspectRatio="none" aria-label="Scores through the selected year">
+    <path d="M0 2H300 M0 42H300 M0 82H300" stroke="#304842" stroke-dasharray="4 4"/>
+    <path id="line0" class="steel"/><path id="line1" class="gold"/><path id="line2" class="leaf"/>
+    <path id="cursor" stroke="#e1ecdc" d="M0 0V84"/>
+   </svg>
+   <div class="flex axis"><small>Year 0</small><small>500</small><small>1,000</small></div>
+  </section>
+  <section class="inspect"><small id="district">Block 37</small><h2 id="landmark"></h2><div id="report"></div><button id="watch"></button></section>
+ </aside>
+ <section class="time">
+  <div class="bar">
+   <button id="play">Play</button>
+   <button id="back" title="Previous year" aria-label="Previous year">−</button>
+   <div class="year"><label for="number">Year</label><input id="number" value="0" min="0" max="1000" type="number"></div>
+   <button id="next" title="Next year" aria-label="Next year">+</button>
+   <button id="speed" title="Change playback speed">20 yr/s</button>
+   <div class="events"><button id="first">First collapse</button><button id="cross">Next bridge</button><button id="bell">Clock tower</button></div>
+   <button id="reset">Reset</button>
+  </div>
+  <input id="year" type="range" min="0" max="1000" value="0" aria-label="Simulation year">
+  <div class="flex axis ticks"><span>0</span><span>100</span><span>200</span><span>300</span><span>400</span><span>500</span><span>600</span><span>700</span><span>800</span><span>900</span><span>1,000</span></div>
+ </section>
+</main>
+<dialog id="notes">
+ <form method="dialog"><button>Close</button></form>
+ <small>MERIDIAN / SEED 73</small><h1>How this city changes</h1>
+ <p>This fictional time-lapse uses illustrative rules. The dates belong to the simulation. They are not real-world forecasts.</p>
+ <h3>Two versions of one city</h3>
+ <p>Maintained assumes perfect repairs, steady occupancy and working utilities. Remove all people to stop maintenance, traffic and power immediately. Switch back at any year to compare the same view. The street crowd represents the larger population.</p>
+ <h3>Water, plants and wear</h3>
+ <p>Dry, normal and wet multiply the same annual rainfall sequence by 0.45, 1 and 1.65. Plants spread from nearby blocks. Cracked roads help them grow. Water, river exposure and roots add damage to a fixed structural budget. The vegetation index averages growth across blocks. A score of 100% means saturation, not total land cover.</p>
+ <h3>Field controls</h3>
+ <p>Play advances the selected version. Event buttons open the abandoned city at a failure. Click a block to inspect it. Use the minus button to go back one year. Export CSV includes both histories, including future years.</p>
+</dialog>
+<script src="assets/three.min.js"></script>
+<script src="city.js"></script>
+<script src="scenery.js"></script>
+<script src="streets.js"></script>
+<script src="studio.js"></script>
+</body>
+</html>
